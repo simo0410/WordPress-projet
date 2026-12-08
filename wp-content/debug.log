@@ -1,0 +1,56 @@
+[08-Dec-2026 14:58:18 UTC] PHP Warning:  require_once(C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager/includes/class-am-artists.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php on line 20
+[08-Dec-2026 14:58:18 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager/includes/class-am-artists.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php:20
+Stack trace:
+#0 C:\xampp\htdocs\wordpress\wp-admin\includes\plugin.php(2388): include_once()
+#1 C:\xampp\htdocs\wordpress\wp-admin\includes\plugin.php(679): plugin_sandbox_scrape('artist-manager/...')
+#2 C:\xampp\htdocs\wordpress\wp-admin\plugins.php(60): activate_plugin('artist-manager/...', 'http://localhos...', false)
+#3 {main}
+  thrown in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php on line 20
+[08-Dec-2026 14:59:15 UTC] PHP Warning:  require_once(C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager/includes/class-am-artists.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php on line 20
+[08-Dec-2026 14:59:15 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager/includes/class-am-artists.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php:20
+Stack trace:
+#0 C:\xampp\htdocs\wordpress\wp-admin\includes\plugin.php(2388): include_once()
+#1 C:\xampp\htdocs\wordpress\wp-admin\includes\plugin.php(679): plugin_sandbox_scrape('artist-manager/...')
+#2 C:\xampp\htdocs\wordpress\wp-admin\plugins.php(60): activate_plugin('artist-manager/...', 'http://localhos...', false)
+#3 {main}
+  thrown in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php on line 20
+[08-Dec-2026 14:59:45 UTC] PHP Warning:  require_once(C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager/includes/class-am-artists.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php on line 20
+[08-Dec-2026 14:59:45 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager/includes/class-am-artists.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php:20
+Stack trace:
+#0 C:\xampp\htdocs\wordpress\wp-admin\includes\plugin.php(2388): include_once()
+#1 C:\xampp\htdocs\wordpress\wp-admin\includes\plugin.php(679): plugin_sandbox_scrape('artist-manager/...')
+#2 C:\xampp\htdocs\wordpress\wp-admin\plugins.php(60): activate_plugin('artist-manager/...', 'http://localhos...', false)
+#3 {main}
+  thrown in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php on line 20
+[08-Dec-2026 15:04:55 UTC] PHP Warning:  require_once(C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager/includes/class-am-artists.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php on line 20
+[08-Dec-2026 15:04:55 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager/includes/class-am-artists.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php:20
+Stack trace:
+#0 C:\xampp\htdocs\wordpress\wp-admin\includes\plugin.php(2388): include_once()
+#1 C:\xampp\htdocs\wordpress\wp-admin\includes\plugin.php(679): plugin_sandbox_scrape('artist-manager/...')
+#2 C:\xampp\htdocs\wordpress\wp-admin\plugins.php(60): activate_plugin('artist-manager/...', 'http://localhos...', false)
+#3 {main}
+  thrown in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php on line 20
+[08-Dec-2026 15:09:07 UTC] PHP Warning:  require_once(C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager/includes/class-am-artists.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php on line 20
+[08-Dec-2026 15:09:07 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager/includes/class-am-artists.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php:20
+Stack trace:
+#0 C:\xampp\htdocs\wordpress\wp-admin\includes\plugin.php(2388): include_once()
+#1 C:\xampp\htdocs\wordpress\wp-admin\includes\plugin.php(679): plugin_sandbox_scrape('artist-manager/...')
+#2 C:\xampp\htdocs\wordpress\wp-admin\plugins.php(60): activate_plugin('artist-manager/...', 'http://localhos...', false)
+#3 {main}
+  thrown in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php on line 20
+[08-Dec-2026 15:09:49 UTC] PHP Warning:  require_once(C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager/includes/class-am-artists.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php on line 20
+[08-Dec-2026 15:09:49 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager/includes/class-am-artists.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php:20
+Stack trace:
+#0 C:\xampp\htdocs\wordpress\wp-admin\includes\plugin.php(2388): include_once()
+#1 C:\xampp\htdocs\wordpress\wp-admin\includes\plugin.php(679): plugin_sandbox_scrape('artist-manager/...')
+#2 C:\xampp\htdocs\wordpress\wp-admin\plugins.php(60): activate_plugin('artist-manager/...', 'http://localhos...', false)
+#3 {main}
+  thrown in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php on line 20
+[08-Dec-2026 15:10:17 UTC] PHP Warning:  require_once(C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager/includes/class-am-artists.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php on line 20
+[08-Dec-2026 15:10:17 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager/includes/class-am-artists.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php:20
+Stack trace:
+#0 C:\xampp\htdocs\wordpress\wp-admin\includes\plugin.php(2388): include_once()
+#1 C:\xampp\htdocs\wordpress\wp-admin\includes\plugin.php(679): plugin_sandbox_scrape('artist-manager/...')
+#2 C:\xampp\htdocs\wordpress\wp-admin\plugins.php(60): activate_plugin('artist-manager/...', 'http://localhos...', false)
+#3 {main}
+  thrown in C:\xampp\htdocs\wordpress\wp-content\plugins\artist-manager\artist-manager.php on line 20
