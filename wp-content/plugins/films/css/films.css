@@ -96,3 +96,24 @@
 .fiche h1 {
     margin-bottom: 25px;
 }
+
+.films-nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.films-nav a {
+    padding: 8px 16px;
+    border: 2px solid #222;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #222;
+    font-weight: bold;
+}
+
+.films-nav a:hover,
+.films-nav a.actif {
+    background: #222;
+    color: #fff;
+}

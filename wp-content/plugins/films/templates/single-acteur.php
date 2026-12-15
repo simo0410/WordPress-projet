@@ -4,6 +4,7 @@ films_header();
 ?>
 
 <main class="fiche">
+    <?php films_navigation(); ?>
     <?php while (have_posts()) : the_post();
 
         $id          = get_the_ID();

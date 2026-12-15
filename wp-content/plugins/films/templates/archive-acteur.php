@@ -4,6 +4,7 @@ films_header();
 ?>
 
 <main class="fiche">
+    <?php films_navigation(); ?>
     <h1>Tous les acteurs</h1>
 
     <?php if (have_posts()) : ?>

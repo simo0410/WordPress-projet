@@ -150,3 +150,15 @@ function films_tout_afficher($query) {
     }
 }
 add_action('pre_get_posts', 'films_tout_afficher');
+
+// 7) Petit menu "Acteurs | Films" affiché en haut de nos pages
+function films_navigation() {
+    $page_acteurs = is_post_type_archive('acteur') || is_singular('acteur');
+    $page_films   = is_post_type_archive('film') || is_singular('film');
+    ?>
+    <nav class="films-nav">
+        <a href="<?php echo esc_url(get_post_type_archive_link('acteur')); ?>" class="<?php echo $page_acteurs ? 'actif' : ''; ?>">👥 Acteurs</a>
+        <a href="<?php echo esc_url(get_post_type_archive_link('film')); ?>" class="<?php echo $page_films ? 'actif' : ''; ?>">🎬 Films</a>
+    </nav>
+    <?php
+}
