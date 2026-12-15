@@ -13,6 +13,7 @@ films_header();
         $nationalite = get_post_meta($id, '_acteur_nationalite', true);
         $email       = get_post_meta($id, '_acteur_email', true);
         $telephone   = get_post_meta($id, '_acteur_telephone', true);
+        $pdf_id      = get_post_meta($id, '_acteur_pdf', true);
 
         // Les films où cet acteur est coché
         $films = get_posts([
@@ -54,6 +55,11 @@ films_header();
                         <li><strong>Téléphone :</strong> <?php echo esc_html($telephone); ?></li>
                     <?php endif; ?>
                 </ul>
+                            <?php if ($pdf_id) : ?>
+                <a class="bouton-pdf" href="<?php echo esc_url(wp_get_attachment_url($pdf_id)); ?>" download>
+                    📄 Télécharger le PDF
+                </a>
+            <?php endif; ?>
             </div>
         </div>
 

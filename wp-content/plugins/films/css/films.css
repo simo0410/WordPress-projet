@@ -72,3 +72,18 @@
     aspect-ratio: 16 / 9;
     border-radius: 10px;
 }
+
+.bouton-pdf {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 18px;
+    background: #c0392b;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.bouton-pdf:hover {
+    background: #a93226;
+}
