@@ -162,3 +162,39 @@ function films_navigation() {
     </nav>
     <?php
 }
+
+// 8) Shortcode [derniers_films] : affiche les 4 derniers films ajoutés
+function films_shortcode_derniers() {
+    $films = get_posts([
+        'post_type'   => 'film',
+        'numberposts' => 4,
+        'orderby'     => 'date',
+        'order'       => 'DESC',
+    ]);
+
+    if (empty($films)) {
+        return '<p>Aucun film pour l\'instant.</p>';
+    }
+
+    // On charge le CSS du plugin sur cette page aussi
+    wp_enqueue_style('films-style', plugin_dir_url(__FILE__) . 'css/films.css');
+
+    ob_start(); // on "enregistre" le HTML au lieu de l'afficher directement
+    ?>
+    <div class="grille-films">
+        <?php foreach ($films as $film) : ?>
+            <a class="carte-film" href="<?php echo get_permalink($film->ID); ?>">
+                <?php if (has_post_thumbnail($film->ID)) : ?>
+                    <?php echo get_the_post_thumbnail($film->ID, 'medium'); ?>
+                <?php else : ?>
+                    <div class="sans-photo">Pas d'affiche</div>
+                <?php endif; ?>
+                <span><?php echo esc_html($film->post_title); ?></span>
+                <small><?php echo esc_html(get_post_meta($film->ID, '_film_annee', true)); ?></small>
+            </a>
+        <?php endforeach; ?>
+    </div>
+    <?php
+    return ob_get_clean(); // un shortcode doit RENVOYER le HTML
+}
+add_shortcode('derniers_films', 'films_shortcode_derniers');
