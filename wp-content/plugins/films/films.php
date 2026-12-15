@@ -1,0 +1,136 @@
+<?php
+/*
+Plugin Name: Films
+Description: Ajoute les entités Acteur et Film
+Version: 1.0
+*/
+
+if (!defined('ABSPATH')) exit;
+
+// On charge les fichiers qui gèrent les champs (nom, prénom, etc.)
+require_once plugin_dir_path(__FILE__) . 'inc/acteur-champs.php';
+require_once plugin_dir_path(__FILE__) . 'inc/film-champs.php';
+
+
+// 1) Créer les types "acteur" et "film" + la taxonomie "catégorie"
+function films_creer_types() {
+
+    // ----- ACTEUR -----
+    register_post_type('acteur', [
+        'labels' => [
+            'name'                  => 'Acteurs',
+            'singular_name'         => 'Acteur',
+            'add_new'               => 'Ajouter un acteur',
+            'add_new_item'          => 'Ajouter un acteur',
+            'edit_item'             => "Modifier l'acteur",
+            'featured_image'        => "Photo de l'acteur",
+            'set_featured_image'    => 'Choisir la photo',
+            'remove_featured_image' => 'Retirer la photo',
+        ],
+        'public'       => true,
+        'has_archive'  => true,
+        'menu_icon'    => 'dashicons-groups',
+        'supports'     => ['editor', 'thumbnail'], // pas de 'title' : il est créé avec prénom + nom
+        'show_in_rest' => false, // éditeur classique, plus simple pour nos champs
+        'rewrite'      => ['slug' => 'acteurs'],
+    ]);
+
+    // ----- FILM -----
+    register_post_type('film', [
+        'labels' => [
+            'name'                  => 'Films',
+            'singular_name'         => 'Film',
+            'add_new'               => 'Ajouter un film',
+            'add_new_item'          => 'Ajouter un film',
+            'edit_item'             => 'Modifier le film',
+            'featured_image'        => 'Affiche du film',
+            'set_featured_image'    => "Choisir l'affiche",
+            'remove_featured_image' => "Retirer l'affiche",
+        ],
+        'public'       => true,
+        'has_archive'  => true,
+        'menu_icon'    => 'dashicons-video-alt2',
+        'supports'     => ['title', 'editor', 'thumbnail'],
+        'show_in_rest' => false,
+        'rewrite'      => ['slug' => 'films'],
+    ]);
+
+    // ----- CATÉGORIE DE FILM -----
+    register_taxonomy('categorie_film', 'film', [
+        'labels' => [
+            'name'          => 'Catégories',
+            'singular_name' => 'Catégorie',
+            'add_new_item'  => 'Ajouter une catégorie',
+        ],
+        'hierarchical'      => true,
+        'show_admin_column' => true,
+        'rewrite'           => ['slug' => 'categorie-film'],
+    ]);
+}
+add_action('init', 'films_creer_types');
+
+
+// 2) Activer les images mises en avant (photo / affiche)
+function films_activer_images() {
+    add_theme_support('post-thumbnails');
+}
+add_action('after_setup_theme', 'films_activer_images');
+
+
+// 3) Utiliser NOS fichiers d'affichage pour un acteur et un film
+function films_choisir_template($template) {
+    if (is_singular('acteur')) {
+        return plugin_dir_path(__FILE__) . 'templates/single-acteur.php';
+    }
+    if (is_singular('film')) {
+        return plugin_dir_path(__FILE__) . 'templates/single-film.php';
+    }
+    return $template;
+}
+add_filter('template_include', 'films_choisir_template');
+
+
+// 4) Charger le CSS
+function films_charger_css() {
+    if (is_singular(['acteur', 'film'])) {
+        wp_enqueue_style('films-style', plugin_dir_url(__FILE__) . 'css/films.css');
+    }
+}
+add_action('wp_enqueue_scripts', 'films_charger_css');
+
+
+// 5) Haut et bas de page : marche avec un thème classique ET un thème "blocs" (Twenty Twenty-Four/Five)
+function films_header() {
+    if (!wp_is_block_theme()) {
+        get_header();
+        return;
+    }
+    $header = do_blocks('<!-- wp:template-part {"slug":"header","tagName":"header"} /-->');
+    ?>
+    <!DOCTYPE html>
+    <html <?php language_attributes(); ?>>
+    <head>
+        <meta charset="<?php bloginfo('charset'); ?>">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <?php wp_head(); ?>
+    </head>
+    <body <?php body_class(); ?>>
+    <?php wp_body_open(); ?>
+    <div class="wp-site-blocks">
+    <?php
+    echo $header;
+}
+
+function films_footer() {
+    if (!wp_is_block_theme()) {
+        get_footer();
+        return;
+    }
+    echo do_blocks('<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->');
+    ?>
+    </div>
+    <?php wp_footer(); ?>
+    </body>
+    </html>
+    <?php
+}

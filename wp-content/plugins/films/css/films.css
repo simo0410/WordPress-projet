@@ -1,0 +1,62 @@
+.fiche {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.fiche-haut {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.fiche-photo img,
+.sans-photo {
+    width: 250px;
+    height: auto;
+    border-radius: 10px;
+}
+
+.sans-photo {
+    height: 320px;
+    background: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+}
+
+.fiche-infos ul {
+    list-style: none;
+    padding: 0;
+}
+
+.fiche-infos li {
+    margin-bottom: 8px;
+}
+
+.fiche section {
+    margin-bottom: 30px;
+}
+
+.grille-films {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+}
+
+.carte-film {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.carte-film img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
+}
