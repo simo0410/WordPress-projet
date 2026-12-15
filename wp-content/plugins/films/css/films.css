@@ -60,3 +60,15 @@
     object-fit: cover;
     border-radius: 8px;
 }
+
+.bande-annonce {
+    margin-bottom: 25px;
+}
+
+.bande-annonce iframe {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+}

@@ -11,6 +11,7 @@ add_action('add_meta_boxes', 'film_ajouter_metabox');
 // 2) Afficher le formulaire : année + liste des acteurs à cocher
 function film_afficher_metabox($post) {
     $annee           = get_post_meta($post->ID, '_film_annee', true);
+    $bande_annonce   = get_post_meta($post->ID, '_film_bande_annonce', true);
     $acteurs_choisis = get_post_meta($post->ID, '_film_acteur'); // sans "true" = tableau de tous les acteurs
 
     // Récupérer tous les acteurs pour les afficher en cases à cocher
@@ -26,6 +27,11 @@ function film_afficher_metabox($post) {
     <p>
         <label for="film_annee"><strong>Année de sortie</strong></label><br>
         <input type="number" id="film_annee" name="film_annee" value="<?php echo esc_attr($annee); ?>" min="1890" max="2100">
+    </p>
+
+        <p>
+        <label for="film_bande_annonce"><strong>Bande-annonce (lien YouTube)</strong></label><br>
+        <input type="url" id="film_bande_annonce" name="film_bande_annonce" value="<?php echo esc_attr($bande_annonce); ?>" class="widefat" placeholder="https://www.youtube.com/watch?v=...">
     </p>
 
     <p><strong>Acteurs du film</strong></p>
@@ -50,6 +56,7 @@ function film_sauver_metabox($post_id) {
     if (!current_user_can('edit_post', $post_id)) return;
 
     update_post_meta($post_id, '_film_annee', sanitize_text_field($_POST['film_annee']));
+    update_post_meta($post_id, '_film_bande_annonce', esc_url_raw($_POST['film_bande_annonce']));
 
     // On efface les anciens acteurs puis on ajoute ceux qui sont cochés
     // (une ligne par acteur dans la base → facile de retrouver les films d'un acteur)
