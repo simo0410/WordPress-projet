@@ -85,6 +85,12 @@ function films_choisir_template($template) {
     if (is_singular('film')) {
         return plugin_dir_path(__FILE__) . 'templates/single-film.php';
     }
+        if (is_post_type_archive('acteur')) {
+        return plugin_dir_path(__FILE__) . 'templates/archive-acteur.php';
+    }
+    if (is_post_type_archive('film')) {
+        return plugin_dir_path(__FILE__) . 'templates/archive-film.php';
+    }
     return $template;
 }
 add_filter('template_include', 'films_choisir_template');
@@ -92,7 +98,7 @@ add_filter('template_include', 'films_choisir_template');
 
 // 4) Charger le CSS
 function films_charger_css() {
-    if (is_singular(['acteur', 'film'])) {
+        if (is_singular(['acteur', 'film']) || is_post_type_archive(['acteur', 'film'])) {
         wp_enqueue_style('films-style', plugin_dir_url(__FILE__) . 'css/films.css');
     }
 }
@@ -134,3 +140,13 @@ function films_footer() {
     </html>
     <?php
 }
+
+// 6) Sur /acteurs et /films : tout afficher, trié par ordre alphabétique
+function films_tout_afficher($query) {
+    if (!is_admin() && $query->is_main_query() && $query->is_post_type_archive(['acteur', 'film'])) {
+        $query->set('posts_per_page', -1);
+        $query->set('orderby', 'title');
+        $query->set('order', 'ASC');
+    }
+}
+add_action('pre_get_posts', 'films_tout_afficher');
